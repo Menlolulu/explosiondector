@@ -20,9 +20,14 @@ for x in range(TILES_WIDE):
 while running:
     # poll for eventsked X to close your window
     for event in pygame.event.get():
-    # pygame.QUIT event means the user clic:
+        # pygame.QUIT event means the user clic:
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_pos = event.pos
+            tile_x = int(mouse_pos[0] / TILE_SIZE)
+            tile_y = int(mouse_pos[1] / TILE_SIZE)
+            tiles[tile_x][tile_y].click()
 
     # fill the screen with a color to wipe away anything from last frame
     screen.fill("green")
