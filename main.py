@@ -1,15 +1,21 @@
 # Example file showing a basic pygame "game loop"
 import pygame
 
-TILES_WIDE = 9
-TILES_TALL = 9
-TILE_SIZE =  81
+from Settings import TILE_SIZE, TILES_TALL, TILES_WIDE
+from Tile import Tile
 
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((TILE_SIZE*TILES_TALL, TILE_SIZE*TILES_WIDE))
 clock = pygame.time.Clock()
 running = True
+
+tiles = []
+for x in range(TILES_WIDE):
+    tile_row = []
+    for y in range(TILES_TALL):
+        tile_row.append(Tile(x, y))
+    tiles.append(tile_row)
 
 while running:
     # poll for eventsked X to close your window
@@ -22,9 +28,9 @@ while running:
     screen.fill("green")
 
     # RENDER YOUR GAME HERE
-    for x in range(TILES_WIDE):
-        for y in range(TILES_TALL):
-            pygame.draw.rect(screen, "black", (TILE_SIZE*x, TILE_SIZE*y, TILE_SIZE, TILE_SIZE), width=1)
+    for row in tiles:
+        for tile in row:
+            tile.draw(screen)
 
     # flip() the display to put your work on screen
     pygame.display.flip()
